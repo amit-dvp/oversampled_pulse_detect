@@ -93,7 +93,7 @@ architecture arc of buffers is
         BANDWIDTH => "OPTIMIZED",  -- OPTIMIZED, HIGH, LOW
         CLKFBOUT_MULT => 10,       -- Multiply value for all CLKOUT, (2-64)
         CLKFBOUT_PHASE => 0.0,     -- Phase offset in degrees of CLKFB, (-360.000-360.000).
-        CLKIN1_PERIOD => 10.0,      -- Input clock period in ns to ps resolution (i.e. 33.333 is 30 MHz).
+        CLKIN1_PERIOD => 10.0,     -- Input clock period in ns to ps resolution (i.e. 33.333 is 30 MHz).
         -- CLKOUT0_DIVIDE - CLKOUT5_DIVIDE: Divide amount for each CLKOUT (1-128)
         CLKOUT0_DIVIDE => 10,
         CLKOUT1_DIVIDE => 10,

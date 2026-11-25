@@ -3,14 +3,16 @@
 ## 1. Problem definition
 
 Suppose there are two separate FPGA cards, each work with 100MHz clock.
-* A 10ns wide pulse is transmitted from one FPGA card to another via LVDS buffers. 
-* The transmitted pulse passes over 0.5m twisted pair cable (with $Z_0=100 Ω$ and 100 Ω termination). There exists ground connection between the two cards to prevent common mode voltage difference.  
-* We need to measure the **time of pulse rise** in the second FPGA with high accuracy. 
+* A 10ns wide pulse is transmitted from one FPGA card to another via LVDS buffers.
 
-In this project I show that it is possible to measure the rise time of pulse with 2.5ns resolution.
+* The transmitted pulse passes over 0.5m twisted pair cable (with $Z_0=100 Ω$ and 100 Ω termination). 
+* There exists ground connection between the two cards to prevent common mode voltage difference.  
+* The purpose is to measure the **time of pulse rise ("pulse arrival time")** in the second FPGA with high accuracy. 
+
+In this project I measure the rise time of pulse with 2.5ns resolution and 0.6 ns error.
 
 Notes: 
-- the solution is based on **[xapp881](https://docs.amd.com/v/u/en-US/xapp881_V6_4X_Asynch_OverSampling)**.
+- the solution is based on **[xapp523](https://docs.amd.com/v/u/en-US/xapp523-lvds-4x-asynchronous-oversampling)**.
 
 - The 0.5 m cable contributes delay of about 2.5ns (5ns/meter), and causes a slight encrease in the pulse rise time because of high frequency losses in transmission line, but they can be neglected for 0.5 meter cable length. The LVDS signal pulse rise time is about 300ps at both sides of the cable, but after IBUFDS the FPGA logic sees a clean pulse rise.   
 
@@ -35,7 +37,7 @@ At every rising edge of CLK we get sampled DDLY data input values **at 4 differe
 ### 2.2. Using of two ISERDES blocks in oversampling mode.
 In every I/O tile there are two ISERDES modules; one master and one slave. We will use each module separetly without connection between them.
 
-Similar to **[xapp881](https://docs.amd.com/v/u/en-US/xapp881_V6_4X_Asynch_OverSampling)** :
+Similar to **[xapp523](https://docs.amd.com/v/u/en-US/xapp523-lvds-4x-asynchronous-oversampling)** :
 - Pass the data input after IDELAY block with shift of $0^o$ to master ISERDES.
 - Copy the same data input shifted by $45^o$ to slave ISERDES.
 - Each ISERDES block will sample data with clock of 100MHz and the same clock shifted by $90^o$. 
@@ -43,7 +45,21 @@ Similar to **[xapp881](https://docs.amd.com/v/u/en-US/xapp881_V6_4X_Asynch_OverS
 
 To shift the pulse by $45^o$ (1.25ns) we will use IDELAY block, and  IDELAYCTRL block with 200MHz clock. this will get tap size of 78ps, so we need 16 taps to get 1.25ns delay.  
 
-I will mark each sampled output similar to [xapp881](https://docs.amd.com/v/u/en-US/xapp881_V6_4X_Asynch_OverSampling):
+It is worth noting that AMD/Xilinx datasheets do not define the total propagation delay of the IDELAY block (for example, when tap 0 is selected); DS182 only refers to the timing report. According to simulation it is about 600 ps. Furthermore, the datasheets do not specify the propagation delay variation between different IDELAY blocks, even within the same I/O bank. However, **[xapp523](https://docs.amd.com/v/u/en-US/xapp523-lvds-4x-asynchronous-oversampling)** implicitly assumes that the insertion-delay difference between the master and slave IDELAYs of the same IOB tile is negligible. Both data copies pass through an IDELAY, and the $45^\circ$ shift is obtained only from the tap difference between them; otherwise an accurate $45^\circ$ offset between the two IDELAY outputs would be difficult to guarantee. Also, the min and max values of actual delay can be verified after P&R. 
+
+Each **[xapp523](https://docs.amd.com/v/u/en-US/xapp523-lvds-4x-asynchronous-oversampling)** input channel uses one complete IOB tile: both pads, both IDELAYs and both ISERDES.
+
+| Tile resource | Use in XAPP523 |
+|---|---|
+| Master + slave pads | The LVDS pair (P/N) |
+| IBUFDS_DIFF_OUT | Gives O (true) and OB (inverted) |
+| Master IDELAY → master ISERDES | O path, OVERSAMPLE mode |
+| Slave IDELAY → slave ISERDES | OB path, OVERSAMPLE mode |
+
+
+
+
+I will mark each sampled output similar to **[xapp523](https://docs.amd.com/v/u/en-US/xapp523-lvds-4x-asynchronous-oversampling)**:
 "QxMy" for master ISERDES outputs:
 * "Qx" is **master** ISERDES output number (x = 1...4)  
 * "My" - M for "master", y is clock edge number.  
@@ -60,14 +76,15 @@ I will mark each sampled output similar to [xapp881](https://docs.amd.com/v/u/en
  We detect the rising edge by verify that first sampled value is "0" and adjucent sampled value at $90^o$ is "1". 
  
  - To detect pulse rising edge of master or slave data:
-   - When data rising edge is between CLK0 and CLK90: 
-      ((Q1M0 = '0') and (Q3M0 = '1')) or ((Q1S0 = '0') and (Q3S0 = '1'))
-   - When data rising edge is between CLK90 and CLK180: 
-      ((Q3M0 = '0') and (Q2M0 = '1')) or ((Q3S0 = '0') and (Q2S0 = '1'))
-   - When data rising edge is between CLK180 and CLK270: 
-      ((Q2M0 = '0') and (Q4M0 = '1')) or ((Q2S0 = '0') and (Q4S0 = '1'))
-   - When data rising edge is between CLK270 and CLK0 of next clock period: 
+   - When data rising edge is between CLK270 of previous clock period and CLK0 of current clock period: 
       ((Q4M0 = '0') and (Q1M1 = '1')) or ((Q4S0 = '0') and (Q1S1 = '1'))
+   - When data rising edge is between CLK0 and CLK90 in current clock period: 
+      ((Q1M1 = '0') and (Q3M1 = '1')) or ((Q1S1 = '0') and (Q3S1 = '1'))
+   - When data rising edge is between CLK90 and CLK180 in current clock period: 
+      ((Q3M1 = '0') and (Q2M1 = '1')) or ((Q3S1 = '0') and (Q2S1 = '1'))
+   - When data rising edge is between CLK180 and CLK270 in current clock period: 
+      ((Q2M1 = '0') and (Q4M1 = '1')) or ((Q2S1 = '0') and (Q4S1 = '1'))
+
 
 
   There can be several cases: 
@@ -76,11 +93,10 @@ I will mark each sampled output similar to [xapp881](https://docs.amd.com/v/u/en
 
 ![alt text](image-14.png)
 
-- One of rising edges (in slave or master data) is too close to clock rise and does not satisfy timing requirements. 
+- One of rising edges (in slave or master data) is too close to clock rise and therefore does not satisfy timing requirements. 
 In this case the problematic rising data edge will contribute "1" or "0", depending on clk/data jitter and/or metastability release conditions.
-Metastability can also pass to next pipeline register stages within ISERDES because of short release time option in FFs that work on different clock edges. In any case, we will insert syncronization stage of two registers <u>after</u> ISERDES output, before analyzing its outputs.
-In any case, rising edge of data will or cause to its detection, or cause to late detection, or not cause to detection at all.
-In this case the second rising edge will be detected always sucessfully, because it satisfies the timing requirements.     
+Metastability can also be delivered to next pipeline register stages within ISERDES because of short release time of FFs that work on different clock edges. In any case, we will add syncronization stage of two registers <u>after</u> ISERDES output, before analyzing its outputs.
+So in any case, there exists some rising edge (in master of slave channel) that will always satisfy timing due to $45^o$ shift between master and slave data. This rising edge will be detected always sucessfully, so total 1/4 clock resolution is achieved.     
 
 ![alt text](image-15.png)
 
@@ -91,16 +107,24 @@ To verify that shift of 1.25 ns between master and slave data is anough to garan
 
 ### 2.3. The solution microarchitecture.
 
-To register pulse rising edge event time, the design will use 64 bit timer based on 100Mhz clock.
-The design will detect first data rising edge either in master of slave channel, based on adjucent $90^o$ shifted clocks in each channel.   
-The pulse detected on some risnig edge of 100MHz clock will lock 64bit counter value. The pipeline latency of 4 (2 for ISERDES module plus 2 for syncronizer) will be substracted from it to the pulse time at IDELAY block enter. Additional 2 bit register **sub_period_time** will define the exact position of rising edge within the clock period between different phase boundaries: 
+To register pulse rising edge event time, the design will use 64 bit timer based on 100Mhz clock. This timer allows absolute time measurement actually without overflow, since it counts form 0 to $\frac {2^{64}\cdot10\cdot10^{-9}}{60\cdot60\cdot24\cdot360}=5931$ [years]  
+The design will detect data rising edge either in master or slave channel, between adjucent $90^o$ shifted clock edges in each channel.   
+The detected rising edge will lock 64bit counter value at that time. 
+
+Note that the detection of pulse rise event between $270^o$ and $0^o$ demands delay of $270^o$ sampled data by one clock period, to allow comparison of sampled data from the previous clock period and the current clock period.
+
+The latency of 4 (or 5, in case of rise event between $270^o$ and $0^o$ ) will be compensated. The latency is 2 for ISERDES module and 2 for syncronizer block and may be 1 if the result of sampling is between $270^o$ and $0^o$. The latency value will be substracted from the locked timer value to get the real pulse time at ISERDES blocks enter.
+
+ Additional 2 bit register **sub_period_time** will define the position of rising edge within the clock period between different phase boundaries: 
 
 |pulse rise event|sub_period_time value|
 |:---|:---:|
-|between $0^o$ and $90^o$ |00|
-|between $90^o$ and $180^o$ |01|
-|between $180^o$ and $270^o$ |10|
-|between $270^o$ and $0^o$ |11|
+|between $270^o(\text{prev. clk period})$ and $0^o$ |00|
+|between $0^o$ and $90^o$ |01|
+|between $90^o$ and $180^o$ |10|
+|between $180^o$ and $270^o$ |11|
+
+Note that the error in this position is about 600ps, because of initial delay of IDELAY block.
 
 The solution's microarchitecture: 
 

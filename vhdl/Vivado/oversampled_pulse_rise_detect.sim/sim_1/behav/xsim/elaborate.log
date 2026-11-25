@@ -1,8 +1,38 @@
 Vivado Simulator v2024.2.0
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
-Running: C:/Xilinx/Vivado/2024.2/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot buffers_tb_behav xil_defaultlib.buffers_tb -log elaborate.log 
+Running: C:/Xilinx/Vivado/2024.2/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot hi_res_pl_sampler_tb_behav xil_defaultlib.hi_res_pl_sampler_tb -log elaborate.log 
 Using 2 slave threads.
 Starting static elaboration
 Completed static elaboration
-INFO: [XSIM 43-4323] No Change in HDL. Linking previously generated obj files to create kernel
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package unisim.vcomponents
+Compiling package ieee.std_logic_arith
+Compiling package ieee.std_logic_signed
+Compiling package ieee.vital_timing
+Compiling package ieee.vital_primitives
+Compiling package unisim.vpkg
+Compiling package vl.vl_types
+Compiling architecture ibufds_v of entity unisim.IBUFDS [\IBUFDS(ibuf_low_pwr=false,iosta...]
+Compiling architecture bufg_v of entity unisim.BUFG [bufg_default]
+Compiling architecture plle2_adv_v of entity unisim.PLLE2_ADV [\PLLE2_ADV(clkfbout_mult=10,clki...]
+Compiling architecture plle2_base_v of entity unisim.PLLE2_BASE [\PLLE2_BASE(clkfbout_mult=10,clk...]
+Compiling architecture arc of entity xil_defaultlib.rst_sync_r [rst_sync_r_default]
+Compiling architecture arc of entity xil_defaultlib.buffers [buffers_default]
+Compiling architecture ibufds_v of entity unisim.IBUFDS [\IBUFDS(iostandard="LVDS")(1,9)(...]
+Compiling architecture idelayctrl_v of entity unisim.IDELAYCTRL [\IDELAYCTRL(1,7)\]
+Compiling architecture idelaye2_v of entity unisim.IDELAYE2 [\IDELAYE2(high_performance_mode=...]
+Compiling architecture idelaye2_v of entity unisim.IDELAYE2 [\IDELAYE2(high_performance_mode=...]
+Compiling architecture iserdese2_v of entity unisim.ISERDESE2 [\ISERDESE2(interface_type="OVERS...]
+Compiling architecture iserdese2_v of entity unisim.ISERDESE2 [\ISERDESE2(interface_type="OVERS...]
+Compiling architecture arc of entity xil_defaultlib.data_oversample [data_oversample_default]
+Compiling architecture arc of entity xil_defaultlib.rising_edge_time_detect [rising_edge_time_detect_default]
+Compiling architecture rtl of entity xil_defaultlib.hi_res_pl_sampler [hi_res_pl_sampler_default]
+Compiling architecture arc of entity xil_defaultlib.hi_res_pl_sampler_tb
+Built simulation snapshot hi_res_pl_sampler_tb_behav
