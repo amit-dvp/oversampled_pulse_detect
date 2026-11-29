@@ -25,7 +25,7 @@ Compiling architecture plle2_adv_v of entity unisim.PLLE2_ADV [\PLLE2_ADV(clkfbo
 Compiling architecture plle2_base_v of entity unisim.PLLE2_BASE [\PLLE2_BASE(clkfbout_mult=10,clk...]
 Compiling architecture arc of entity xil_defaultlib.rst_sync_r [rst_sync_r_default]
 Compiling architecture arc of entity xil_defaultlib.buffers [buffers_default]
-Compiling architecture ibufds_v of entity unisim.IBUFDS [\IBUFDS(iostandard="LVDS")(1,9)(...]
+Compiling architecture ibufds_diff_out_v of entity unisim.IBUFDS_DIFF_OUT [\IBUFDS_DIFF_OUT(ibuf_low_pwr=fa...]
 Compiling architecture idelayctrl_v of entity unisim.IDELAYCTRL [\IDELAYCTRL(1,7)\]
 Compiling architecture idelaye2_v of entity unisim.IDELAYE2 [\IDELAYE2(high_performance_mode=...]
 Compiling architecture idelaye2_v of entity unisim.IDELAYE2 [\IDELAYE2(high_performance_mode=...]

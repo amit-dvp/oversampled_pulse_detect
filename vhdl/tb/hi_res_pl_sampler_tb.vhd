@@ -36,9 +36,9 @@ architecture arc of hi_res_pl_sampler_tb is
     
     constant C_100Mhz_PERIOD : time := 10 ns;
     constant C_HALF_100MHz_PERIOD : time := C_100Mhz_PERIOD/2;
-    constant C_RESET_ACTIVE_TIME : time := 311 ns;
+    constant C_RESET_ACTIVE_TIME : time := 222.7 ns;
     constant C_INPUT_PULSE_WIDTH : time := 10 ns;
-    constant C_PULSE_START_TIME : time := 875.366 ns; -- 873.723 ns;
+    constant C_PULSE_START_TIME : time := 875.366 ns; -- 873.723 ns; -- Literals with a decimal point rounded to the simulator's resolution.
 
 
     begin
@@ -69,7 +69,7 @@ architecture arc of hi_res_pl_sampler_tb is
                 wait for C_INPUT_PULSE_WIDTH;
                 pulse_in_p <= not pulse_in_p;
                 pulse_in_n <= not pulse_in_n;
-                wait;                
+                wait;  -- forever               
         end process;
 
 

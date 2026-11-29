@@ -62,10 +62,10 @@ architecture arc of buffers is
 
 
 
-    -- IBUFDS: Differential Input Buffer
+    -- IBUFDS: Differential Input Buffer for clock input
     ibufds_inst : IBUFDS
         generic map (
-            DIFF_TERM => FALSE,     -- Differential Termination
+            DIFF_TERM => FALSE,      -- Differential Termination
             IBUF_LOW_PWR => FALSE,   -- Low power (TRUE) vs. performance (FALSE) setting for referenced I/O standards
             IOSTANDARD => "LVDS")
         port map (
@@ -122,7 +122,7 @@ architecture arc of buffers is
     port map (
         -- Clock Outputs: 1-bit (each) output: User configurable clock outputs
         CLKOUT0  => clk100_u,        -- 1-bit output: CLKOUT0
-        CLKOUT1  => clk100_ph90_u,  -- 1-bit output: CLKOUT1
+        CLKOUT1  => clk100_ph90_u,   -- 1-bit output: CLKOUT1
         CLKOUT2  => clk200_u,        -- 1-bit output: CLKOUT2
         CLKOUT3  => open,            -- 1-bit output: CLKOUT3
         CLKOUT4  => open,            -- 1-bit output: CLKOUT4
@@ -133,7 +133,7 @@ architecture arc of buffers is
         CLKIN1   => sys_clk_100MHz,  -- 1-bit input: Input clock
         -- Control Ports: 1-bit (each) input: PLL control ports
         PWRDWN   => '0',             -- 1-bit input: Power-down
-        RST      => sys_rst_p,     -- 1-bit input: Reset
+        RST      => sys_rst_p,       -- 1-bit input: Reset
         -- Feedback Clocks: 1-bit (each) input: Clock feedback ports
         CLKFBIN  => clkfbout         -- 1-bit input: Feedback clock
     );
@@ -181,7 +181,7 @@ architecture arc of buffers is
             G_STAGES_NUM => 3         -- Number of synchronization FFs
         )
         port map ( 
-            clk              => clk100_sig,         -- clock for reset synchronization
+            clk              => clk100_sig,     -- clock for reset synchronization
             rst_async_in     => rst_comb,       -- Asynchronous reset input  (active high)
             rst_sync_out_r   => clk100_rst      -- Synchronized reset output (active high)
         );
@@ -192,7 +192,7 @@ architecture arc of buffers is
             G_STAGES_NUM => 3         -- Number of synchronization FFs
         )
         port map ( 
-            clk              => clk200_sig,         -- clock for reset synchronization
+            clk              => clk200_sig,     -- clock for reset synchronization
             rst_async_in     => rst_comb,       -- Asynchronous reset input  (active high)
             rst_sync_out_r   => clk200_rst      -- Synchronized reset output (active high)
         );

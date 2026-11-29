@@ -168,7 +168,7 @@ Pulse time detection:
 
 The pulse arrived when time_cnt was 15, and it appeared in 1-st quarter of clock period (sub_period_time = 1) 
 ![alt text](image-2.png)
-![alt text](image-4.png)
+![alt text](image-6.png)
 
 ## 4. Cable propagation delay and pulse rise time at receiver.
 

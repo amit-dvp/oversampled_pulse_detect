@@ -11,18 +11,34 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="0.000 ns"></ZoomStartTime>
-      <ZoomEndTime time="1,000.001 ns"></ZoomEndTime>
-      <Cursor1Time time="222.791 ns"></Cursor1Time>
+      <ZoomStartTime time="871.800 ns"></ZoomStartTime>
+      <ZoomEndTime time="953.401 ns"></ZoomEndTime>
+      <Cursor1Time time="1,000.000 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="192"></NameColumnWidth>
+      <NameColumnWidth column_width="188"></NameColumnWidth>
       <ValueColumnWidth column_width="58"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="30" />
+   <WVObjectSize size="35" />
    <wvobject fp_name="/hi_res_pl_sampler_tb/sys_rst" type="logic">
       <obj_property name="ElementShortName">sys_rst</obj_property>
       <obj_property name="ObjectShortName">sys_rst</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/data_oversample_inst/clk100" type="logic">
+      <obj_property name="ElementShortName">clk100</obj_property>
+      <obj_property name="ObjectShortName">clk100</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/data_oversample_inst/clk100_ph90" type="logic">
+      <obj_property name="ElementShortName">clk100_ph90</obj_property>
+      <obj_property name="ObjectShortName">clk100_ph90</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/data_oversample_inst/sig_clk100_ph180" type="logic">
+      <obj_property name="ElementShortName">sig_clk100_ph180</obj_property>
+      <obj_property name="ObjectShortName">sig_clk100_ph180</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/data_oversample_inst/sig_clk100_ph270" type="logic">
+      <obj_property name="ElementShortName">sig_clk100_ph270</obj_property>
+      <obj_property name="ObjectShortName">sig_clk100_ph270</obj_property>
    </wvobject>
    <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/data_oversample_inst/din" type="logic">
       <obj_property name="ElementShortName">din</obj_property>
@@ -62,11 +78,15 @@
       <obj_property name="CustomSignalColor">#FF00FF</obj_property>
       <obj_property name="UseCustomSignalColor">true</obj_property>
    </wvobject>
-   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/rising_edge_time_detect_inst/sub_period_time" type="logic">
-      <obj_property name="ElementShortName">sub_period_time</obj_property>
-      <obj_property name="ObjectShortName">sub_period_time</obj_property>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/rising_edge_time_detect_inst/sub_period_time" type="array">
+      <obj_property name="ElementShortName">sub_period_time[1:0]</obj_property>
+      <obj_property name="ObjectShortName">sub_period_time[1:0]</obj_property>
       <obj_property name="CustomSignalColor">#FF00FF</obj_property>
       <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/rising_edge_time_detect_inst/data_mask" type="logic">
+      <obj_property name="ElementShortName">data_mask</obj_property>
+      <obj_property name="ObjectShortName">data_mask</obj_property>
    </wvobject>
    <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/q1m" type="logic">
       <obj_property name="ElementShortName">q1m</obj_property>

@@ -41,7 +41,7 @@ module buffers
 
 
 
-    // IBUFDS: Differential Input Buffer
+    // IBUFDS: Differential Input Buffer for clock input
     IBUFDS 
         # (
             .DIFF_TERM("FALSE"),      // Differential Termination
@@ -101,21 +101,21 @@ module buffers
     ) plle2_base_inst
     (
         // Clock Outputs: 1-bit (each) output: User configurable clock outputs
-        .CLKOUT0(clk100_u),        // 1-bit output: CLKOUT0
-        .CLKOUT1(clk100_ph90_u),   // 1-bit output: CLKOUT1
-        .CLKOUT2(clk200_u),        // 1-bit output: CLKOUT2
-        .CLKOUT3(),            // 1-bit output: CLKOUT3
-        .CLKOUT4(),            // 1-bit output: CLKOUT4
-        .CLKOUT5(),            // 1-bit output: CLKOUT5
+        .CLKOUT0(clk100_u),         // 1-bit output: CLKOUT0
+        .CLKOUT1(clk100_ph90_u),    // 1-bit output: CLKOUT1
+        .CLKOUT2(clk200_u),         // 1-bit output: CLKOUT2
+        .CLKOUT3(),                 // 1-bit output: CLKOUT3
+        .CLKOUT4(),                 // 1-bit output: CLKOUT4
+        .CLKOUT5(),                 // 1-bit output: CLKOUT5
         // Feedback Clocks: 1-bit (each) output: Clock feedback ports
-        .CLKFBOUT(clkfbout_u),     // 1-bit output: Feedback clock
-        .LOCKED(pll_locked),       // 1-bit output: LOCK
-        .CLKIN1(sys_clk_100MHz),   // 1-bit input: Input clock
+        .CLKFBOUT(clkfbout_u),      // 1-bit output: Feedback clock
+        .LOCKED(pll_locked),        // 1-bit output: LOCK
+        .CLKIN1(sys_clk_100MHz),    // 1-bit input: Input clock
         // Control Ports: 1-bit (each) input: PLL control ports
         .PWRDWN(1'b0),              // 1-bit input: Power-down
-        .RST(sys_rst_p),           // 1-bit input: Reset
+        .RST(sys_rst_p),            // 1-bit input: Reset
         // Feedback Clocks: 1-bit (each) input: Clock feedback ports
-        .CLKFBIN(clkfbout)         // 1-bit input: Feedback clock
+        .CLKFBIN(clkfbout)          // 1-bit input: Feedback clock
     );
     
     //combined reset from sys and pll:

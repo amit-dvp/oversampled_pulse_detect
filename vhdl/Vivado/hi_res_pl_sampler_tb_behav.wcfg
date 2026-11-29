@@ -10,13 +10,13 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="914.618 ns"></ZoomStartTime>
-      <ZoomEndTime time="990.945 ns"></ZoomEndTime>
-      <Cursor1Time time="940.557 ns"></Cursor1Time>
+      <ZoomStartTime time="824.967 ns"></ZoomStartTime>
+      <ZoomEndTime time="1,028.315 ns"></ZoomEndTime>
+      <Cursor1Time time="924.849 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="195"></NameColumnWidth>
-      <ValueColumnWidth column_width="63"></ValueColumnWidth>
+      <ValueColumnWidth column_width="59"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="4" />
    <wvobject fp_name="group12" type="group">
@@ -111,6 +111,29 @@
          <obj_property name="ObjectShortName">sig_d_slave</obj_property>
          <obj_property name="CustomSignalColor">#FF00FF</obj_property>
          <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/rising_edge_time_detect_inst/pulse_time_en_pl" type="logic">
+         <obj_property name="ElementShortName">pulse_time_en_pl</obj_property>
+         <obj_property name="ObjectShortName">pulse_time_en_pl</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/rising_edge_time_detect_inst/pulse_time" type="array">
+         <obj_property name="ElementShortName">pulse_time[63:0]</obj_property>
+         <obj_property name="ObjectShortName">pulse_time[63:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/rising_edge_time_detect_inst/sub_period_time" type="array">
+         <obj_property name="ElementShortName">sub_period_time[1:0]</obj_property>
+         <obj_property name="ObjectShortName">sub_period_time[1:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/rising_edge_time_detect_inst/data_mask" type="logic">
+         <obj_property name="ElementShortName">data_mask</obj_property>
+         <obj_property name="ObjectShortName">data_mask</obj_property>
       </wvobject>
       <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/data_oversample_inst/clk100" type="logic">
          <obj_property name="ElementShortName">clk100</obj_property>

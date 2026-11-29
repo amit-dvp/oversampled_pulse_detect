@@ -50,7 +50,7 @@ module data_oversample
     wire din ;
     wire din_b;
     wire rdy ;
-    reg [63:0] time_cnt_64bit_sig;
+    reg  [63:0] time_cnt_64bit_sig;
     wire [4:0] sig_cntvalueout1;
     wire [4:0] sig_cntvalueout2; 
     wire sig_d_master     ;
@@ -258,20 +258,20 @@ module data_oversample
         .DYN_CLKDIV_INV_EN   ("FALSE"),         // Enable DYNCLKDIVINVSEL inversion (FALSE, TRUE)
         .DYN_CLK_INV_EN      ("FALSE"),         // Enable DYNCLKINVSEL inversion (FALSE, TRUE)
         // INIT_Q1 - INIT_Q4: Initial value on the Q outputs (0/1)
-        .INIT_Q1             (1'b1),
-        .INIT_Q2             (1'b1),
-        .INIT_Q3             (1'b1),
-        .INIT_Q4             (1'b1),
+        .INIT_Q1             (1'b0),
+        .INIT_Q2             (1'b0),
+        .INIT_Q3             (1'b0),
+        .INIT_Q4             (1'b0),
         .INTERFACE_TYPE      ("OVERSAMPLE"),    // MEMORY, MEMORY_DDR3, MEMORY_QDR, NETWORKING, OVERSAMPLE
         .IOBDELAY            ("BOTH"),          // NONE, BOTH, IBUF, IFD, (Determine input type: DDLY) 
         .NUM_CE              ( 1 ),             // Number of clock enables (1,2)
         .OFB_USED            ("FALSE"),         // Select OFB path (FALSE, TRUE)
         .SERDES_MODE         ("SLAVE"),         // MASTER, SLAVE
         // SRVAL_Q1 - SRVAL_Q4: Q output values when RST is used (0/1)
-        .SRVAL_Q1            (1'b1),
-        .SRVAL_Q2            (1'b1),
-        .SRVAL_Q3            (1'b1),
-        .SRVAL_Q4            (1'b1)
+        .SRVAL_Q1            (1'b0),
+        .SRVAL_Q2            (1'b0),
+        .SRVAL_Q3            (1'b0),
+        .SRVAL_Q4            (1'b0)
         ) ISERDESE2_slave_inst
         (
             // inputs: 

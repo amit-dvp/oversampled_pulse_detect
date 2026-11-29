@@ -56,9 +56,11 @@ architecture arc of data_oversample is
     
     
     signal din                  : std_logic;
+    signal din_b                : std_logic;
     signal rdy                  : std_logic;
     signal time_cnt_64bit_sig   : unsigned(63 downto 0);
-    signal sig_cntvalueout      : std_logic_vector(4 downto 0);
+    signal sig_cntvalueout1     : std_logic_vector(4 downto 0);
+    signal sig_cntvalueout2     : std_logic_vector(4 downto 0);
     signal sig_d_master         : std_logic;
     signal sig_d_slave          : std_logic;
     signal sig_clk100_ph180     : std_logic; 
@@ -75,17 +77,17 @@ architecture arc of data_oversample is
 
 
 
-    IBUFDS_inst : IBUFDS
+    IBUFDS_inst : IBUFDS_DIFF_OUT
     generic map (
         DIFF_TERM       => FALSE,   -- Differential Termination
-        IBUF_LOW_PWR    => TRUE,    -- Low power (TRUE) vs. performance (FALSE) setting for referenced I/O standards
+        IBUF_LOW_PWR    => FALSE,    -- Low power (TRUE) vs. performance (FALSE) setting for referenced I/O standards
         IOSTANDARD      => "LVDS")
     port map (
         I   => din_p,   -- Diff_p buffer input (connect directly to top-level port)
         IB  => din_n,   -- Diff_n buffer input (connect directly to top-level port)
-        O   => din      -- Buffer output
-    
-    );
+        O   => din,     -- -> master IDELAY IDATAIN
+        OB  => din_b    -- -> slave IDELAY IDATAIN (inverted data !)
+     );
 
 
 
@@ -138,7 +140,7 @@ architecture arc of data_oversample is
         SIGNAL_PATTERN          => "DATA"               -- DATA, CLOCK input signal
     )
     port map (
-        CNTVALUEOUT => sig_cntvalueout, -- 5-bit output: Counter value output
+        CNTVALUEOUT => sig_cntvalueout1,-- 5-bit output: Counter value output
         DATAOUT     => sig_d_master,    -- 1-bit output: Delayed data output (passed to master ISERDES)
         C           => clk100,          -- 1-bit input: Clock input
         CE          => '0',             -- 1-bit input: Active high enable increment/decrement input
@@ -169,7 +171,7 @@ architecture arc of data_oversample is
         SIGNAL_PATTERN          => "DATA"               -- DATA, CLOCK input signal
     )
     port map (
-        CNTVALUEOUT => sig_cntvalueout, -- 5-bit output: Counter value output
+        CNTVALUEOUT => sig_cntvalueout2,-- 5-bit output: Counter value output
         DATAOUT     => sig_d_slave,     -- 1-bit output: Delayed data output (passed to slave ISERDES)
         C           => clk100,          -- 1-bit input: Clock input
         CE          => '0',             -- 1-bit input: Active high enable increment/decrement input
@@ -178,7 +180,7 @@ architecture arc of data_oversample is
         CINVCTRL    => '0',             -- 1-bit input: Dynamic clock inversion input
         CNTVALUEIN  => "00000",         -- 5-bit input: Counter value input
         DATAIN      => '0',             -- 1-bit input: Internal delay data input
-        IDATAIN     => din,             -- 1-bit input: Data input from the I/O
+        IDATAIN     => din_b,           -- 1-bit input: Data input from the I/O
         LDPIPEEN    => '0',             -- 1-bit input: Enable PIPELINE register to load data input
         REGRST      => '0'              -- 1-bit input: Active-high reset tap-delay input. Only used in VAR_LOAD_PIPE mode
     );
@@ -217,48 +219,47 @@ architecture arc of data_oversample is
                                      -- position every time Bitslip is invoked (DDR operation is different from
                                      -- SDR).
        -- CE1, CE2: 1-bit (each) input: Data register clock enable inputs
-       CE1 => '1',
-       CE2 => '0',
-       CLKDIVP => '0',               -- 1-bit input: Only supported via the MIG tool. All other modes connect to ground.
+       CE1      => '1',
+       CE2      => '0',
+       CLKDIVP  => '0',              -- 1-bit input: Only supported via the MIG tool. All other modes connect to ground.
        -- Clocks: 1-bit (each) input: ISERDESE2 clock input ports
-       CLK => clk100,                -- 1-bit input: High-speed clock
-       CLKB => sig_clk100_ph180,     -- 1-bit input: High-speed secondary clock
-       CLKDIV => '0',                -- 1-bit input: Divided clock
-       OCLK => clk100_ph90,          -- 1-bit input: High speed output clock used when INTERFACE_TYPE="MEMORY"
-       OCLKB => sig_clk100_ph270,    -- 1-bit input: High speed negative edge output clock
+       CLK      => clk100,           -- 1-bit input: High-speed clock
+       CLKB     => sig_clk100_ph180, -- 1-bit input: High-speed secondary clock
+       CLKDIV   => '0',              -- 1-bit input: Divided clock
+       OCLK     => clk100_ph90,      -- 1-bit input: High speed output clock used when INTERFACE_TYPE="MEMORY"
+       OCLKB    => sig_clk100_ph270, -- 1-bit input: High speed negative edge output clock
 
        -- Dynamic Clock Inversions: 1-bit (each) input: Dynamic clock inversion pins to switch clock polarity
        --  This operation can only be supported in MEMORY_QDR and MEMORY_DDR3 mode.
        DYNCLKDIVSEL => '0',         -- 1-bit input: Dynamic CLKDIV inversion
-       DYNCLKSEL => '0',            -- 1-bit input: Dynamic CLK/CLKB inversion
+       DYNCLKSEL    => '0',         -- 1-bit input: Dynamic CLK/CLKB inversion
        -- Input Data: 1-bit (each) input: ISERDESE2 data input ports
-       D => '0',                     -- 1-bit input: Data input
-       DDLY => sig_d_master,         -- 1-bit input: Serial data from IDELAYE2
-       OFB => '0',                   -- 1-bit input: Data feedback from OSERDESE2
-       RST => clk100_rst,            -- 1-bit input: Active high asynchronous reset
+       D            => '0',         -- 1-bit input: Data input
+       DDLY         => sig_d_master,-- 1-bit input: Serial data from IDELAYE2
+       OFB          => '0',         -- 1-bit input: Data feedback from OSERDESE2
+       RST          => clk100_rst,  -- 1-bit input: Active high asynchronous reset
        -- SHIFTIN1, SHIFTIN2: 1-bit (each) input: Data width expansion input ports
-       SHIFTIN1 => '0',
-       SHIFTIN2 => '0',
-       
-       O => open,                         -- 1-bit output: Combinatorial output
+       SHIFTIN1     => '0',
+       SHIFTIN2     => '0',
+       O            => open,        -- 1-bit output: Combinatorial output
        -- Q1 - Q8: 1-bit (each) output: Registered data outputs
-       Q1 => q1m,
-       Q2 => q2m,
-       Q3 => q3m,
-       Q4 => q4m_sig,
-       Q5 => open,
-       Q6 => open,
-       Q7 => open,
-       Q8 => open,
+       Q1           => q1m,
+       Q2           => q2m,
+       Q3           => q3m,
+       Q4           => q4m_sig,
+       Q5           => open,
+       Q6           => open,
+       Q7           => open,
+       Q8           => open,
        -- SHIFTOUT1, SHIFTOUT2: 1-bit (each) output: Data width expansion output ports
-       SHIFTOUT1 => open,
-       SHIFTOUT2 => open
+       SHIFTOUT1    => open,
+       SHIFTOUT2    => open
     );
 
-        q4m <= q4m_sig;
+    q4m <= q4m_sig;
 
     -- sampling q4m to get q4m_prev
-   q4m_ff: process(clk100, clk100_rst)
+    q4m_ff: process(clk100, clk100_rst)
     begin
         if clk100_rst = '1' then
             q4m_prev <= '0';
@@ -300,42 +301,41 @@ architecture arc of data_oversample is
                                      -- position every time Bitslip is invoked (DDR operation is different from
                                      -- SDR).
        -- CE1, CE2: 1-bit (each) input: Data register clock enable inputs
-       CE1 => '1',
-       CE2 => '0',
-       CLKDIVP => '0',               -- 1-bit input: Only supported via the MIG tool. All other modes connect to ground.
+       CE1      => '1',
+       CE2      => '0',
+       CLKDIVP  => '0',              -- 1-bit input: Only supported via the MIG tool. All other modes connect to ground.
        -- Clocks: 1-bit (each) input: ISERDESE2 clock input ports
-       CLK => clk100,                -- 1-bit input: High-speed clock
-       CLKB => sig_clk100_ph180,     -- 1-bit input: High-speed secondary clock
-       CLKDIV => '0',                -- 1-bit input: Divided clock
-       OCLK => clk100_ph90,          -- 1-bit input: High speed output clock used when INTERFACE_TYPE="MEMORY"
-       OCLKB => sig_clk100_ph270,    -- 1-bit input: High speed negative edge output clock
+       CLK      => clk100,           -- 1-bit input: High-speed clock
+       CLKB     => sig_clk100_ph180, -- 1-bit input: High-speed secondary clock
+       CLKDIV   => '0',              -- 1-bit input: Divided clock
+       OCLK     => clk100_ph90,      -- 1-bit input: High speed output clock used when INTERFACE_TYPE="MEMORY"
+       OCLKB    => sig_clk100_ph270, -- 1-bit input: High speed negative edge output clock
 
        -- Dynamic Clock Inversions: 1-bit (each) input: Dynamic clock inversion pins to switch clock polarity
        --  This operation can only be supported in MEMORY_QDR and MEMORY_DDR3 mode.
        DYNCLKDIVSEL => '0',         -- 1-bit input: Dynamic CLKDIV inversion
-       DYNCLKSEL => '0',            -- 1-bit input: Dynamic CLK/CLKB inversion
+       DYNCLKSEL    => '0',         -- 1-bit input: Dynamic CLK/CLKB inversion
        -- Input Data: 1-bit (each) input: ISERDESE2 data input ports
-       D => '0',                     -- 1-bit input: Data input
-       DDLY => sig_d_slave,         -- 1-bit input: Serial data from IDELAYE2
-       OFB => '0',                   -- 1-bit input: Data feedback from OSERDESE2
-       RST => clk100_rst,            -- 1-bit input: Active high asynchronous reset
+       D            => '0',         -- 1-bit input: Data input
+       DDLY         => sig_d_slave, -- 1-bit input: Serial data from IDELAYE2
+       OFB          => '0',         -- 1-bit input: Data feedback from OSERDESE2
+       RST          => clk100_rst,  -- 1-bit input: Active high asynchronous reset
        -- SHIFTIN1, SHIFTIN2: 1-bit (each) input: Data width expansion input ports
-       SHIFTIN1 => '0',
-       SHIFTIN2 => '0',
-       
-       O => open,                         -- 1-bit output: Combinatorial output
+       SHIFTIN1     => '0',
+       SHIFTIN2     => '0',
+       O            => open,        -- 1-bit output: Combinatorial output
        -- Q1 - Q8: 1-bit (each) output: Registered data outputs
-       Q1 => q1s,
-       Q2 => q2s,
-       Q3 => q3s,
-       Q4 => q4s_sig,
-       Q5 => open,
-       Q6 => open,
-       Q7 => open,
-       Q8 => open,
+       Q1           => q1s,
+       Q2           => q2s,
+       Q3           => q3s,
+       Q4           => q4s_sig,
+       Q5           => open,
+       Q6           => open,
+       Q7           => open,
+       Q8           => open,
        -- SHIFTOUT1, SHIFTOUT2: 1-bit (each) output: Data width expansion output ports
-       SHIFTOUT1 => open,
-       SHIFTOUT2 => open
+       SHIFTOUT1    => open,
+       SHIFTOUT2    => open
 
     );
 

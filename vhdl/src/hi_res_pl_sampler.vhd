@@ -140,7 +140,6 @@ begin
             q3s             =>  q3s, 
             q4s             =>  q4s, 
             q4s_prev        =>  q4s_prev 
-
         );
 
 rising_edge_time_detect_inst:  rising_edge_time_detect 

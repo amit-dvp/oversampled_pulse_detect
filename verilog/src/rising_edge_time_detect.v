@@ -98,6 +98,7 @@ module rising_edge_time_detect
                     q4m_ff      <= 1'b0;
                     q4m_prev_f  <= 1'b0;
                     q4m_prev_ff <= 1'b0;
+                    // invert slave signals
                     q1s_f       <= 1'b1;
                     q1s_ff      <= 1'b0;
                     q2s_f       <= 1'b1;
@@ -130,7 +131,7 @@ module rising_edge_time_detect
                     q3s_ff      <= q3s_f;
                     q4s_f       <= ~ q4s;  // invert slave output
                     q4s_ff      <= q4s_f;
-                    q4s_prev_f  <= ~ q4s_prev;
+                    q4s_prev_f  <= ~ q4s_prev;  // invert slave output
                     q4s_prev_ff <= q4s_prev_f;
                 end
             end    
@@ -146,7 +147,6 @@ module rising_edge_time_detect
         //         // Only the highest-priority detection registers the rising-edge time.
         // If a higher-priority detection occurs in the same clock period,
         // all lower-priority detections are ignored.
-          
         always @ (posedge clk100, posedge clk100_rst)
             begin
                 if (clk100_rst) 
