@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="hi_res_pl_sampler_tb_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="hi_res_pl_sampler_tb" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="1,000.001 ns"></ZoomEndTime>
+      <Cursor1Time time="222.791 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="192"></NameColumnWidth>
+      <ValueColumnWidth column_width="58"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="30" />
+   <wvobject fp_name="/hi_res_pl_sampler_tb/sys_rst" type="logic">
+      <obj_property name="ElementShortName">sys_rst</obj_property>
+      <obj_property name="ObjectShortName">sys_rst</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/data_oversample_inst/din" type="logic">
+      <obj_property name="ElementShortName">din</obj_property>
+      <obj_property name="ObjectShortName">din</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/data_oversample_inst/din_b" type="logic">
+      <obj_property name="ElementShortName">din_b</obj_property>
+      <obj_property name="ObjectShortName">din_b</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/data_oversample_inst/sig_d_master" type="logic">
+      <obj_property name="ElementShortName">sig_d_master</obj_property>
+      <obj_property name="ObjectShortName">sig_d_master</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/data_oversample_inst/sig_d_slave" type="logic">
+      <obj_property name="ElementShortName">sig_d_slave</obj_property>
+      <obj_property name="ObjectShortName">sig_d_slave</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/data_oversample_inst/clk100_rst" type="logic">
+      <obj_property name="ElementShortName">clk100_rst</obj_property>
+      <obj_property name="ObjectShortName">clk100_rst</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/data_oversample_inst/time_cnt_64bit_sig" type="array">
+      <obj_property name="ElementShortName">time_cnt_64bit_sig[63:0]</obj_property>
+      <obj_property name="ObjectShortName">time_cnt_64bit_sig[63:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/rising_edge_time_detect_inst/sig_pulse_time" type="array">
+      <obj_property name="ElementShortName">sig_pulse_time[63:0]</obj_property>
+      <obj_property name="ObjectShortName">sig_pulse_time[63:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      <obj_property name="CustomSignalColor">#FF00FF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/rising_edge_time_detect_inst/pulse_time_en_pl" type="logic">
+      <obj_property name="ElementShortName">pulse_time_en_pl</obj_property>
+      <obj_property name="ObjectShortName">pulse_time_en_pl</obj_property>
+      <obj_property name="CustomSignalColor">#FF00FF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/rising_edge_time_detect_inst/sub_period_time" type="logic">
+      <obj_property name="ElementShortName">sub_period_time</obj_property>
+      <obj_property name="ObjectShortName">sub_period_time</obj_property>
+      <obj_property name="CustomSignalColor">#FF00FF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/q1m" type="logic">
+      <obj_property name="ElementShortName">q1m</obj_property>
+      <obj_property name="ObjectShortName">q1m</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/q2m" type="logic">
+      <obj_property name="ElementShortName">q2m</obj_property>
+      <obj_property name="ObjectShortName">q2m</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/q3m" type="logic">
+      <obj_property name="ElementShortName">q3m</obj_property>
+      <obj_property name="ObjectShortName">q3m</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/q4m" type="logic">
+      <obj_property name="ElementShortName">q4m</obj_property>
+      <obj_property name="ObjectShortName">q4m</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/q4m_prev" type="logic">
+      <obj_property name="ElementShortName">q4m_prev</obj_property>
+      <obj_property name="ObjectShortName">q4m_prev</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/q1s" type="logic">
+      <obj_property name="ElementShortName">q1s</obj_property>
+      <obj_property name="ObjectShortName">q1s</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/q2s" type="logic">
+      <obj_property name="ElementShortName">q2s</obj_property>
+      <obj_property name="ObjectShortName">q2s</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/q3s" type="logic">
+      <obj_property name="ElementShortName">q3s</obj_property>
+      <obj_property name="ObjectShortName">q3s</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/q4s" type="logic">
+      <obj_property name="ElementShortName">q4s</obj_property>
+      <obj_property name="ObjectShortName">q4s</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/q4s_prev" type="logic">
+      <obj_property name="ElementShortName">q4s_prev</obj_property>
+      <obj_property name="ObjectShortName">q4s_prev</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/rising_edge_time_detect_inst/q1m_ff" type="logic">
+      <obj_property name="ElementShortName">q1m_ff</obj_property>
+      <obj_property name="ObjectShortName">q1m_ff</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/rising_edge_time_detect_inst/q2m_ff" type="logic">
+      <obj_property name="ElementShortName">q2m_ff</obj_property>
+      <obj_property name="ObjectShortName">q2m_ff</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/rising_edge_time_detect_inst/q3m_ff" type="logic">
+      <obj_property name="ElementShortName">q3m_ff</obj_property>
+      <obj_property name="ObjectShortName">q3m_ff</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/rising_edge_time_detect_inst/q4m_ff" type="logic">
+      <obj_property name="ElementShortName">q4m_ff</obj_property>
+      <obj_property name="ObjectShortName">q4m_ff</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/rising_edge_time_detect_inst/q4m_prev_ff" type="logic">
+      <obj_property name="ElementShortName">q4m_prev_ff</obj_property>
+      <obj_property name="ObjectShortName">q4m_prev_ff</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/rising_edge_time_detect_inst/q1s_ff" type="logic">
+      <obj_property name="ElementShortName">q1s_ff</obj_property>
+      <obj_property name="ObjectShortName">q1s_ff</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/rising_edge_time_detect_inst/q2s_ff" type="logic">
+      <obj_property name="ElementShortName">q2s_ff</obj_property>
+      <obj_property name="ObjectShortName">q2s_ff</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/rising_edge_time_detect_inst/q3s_ff" type="logic">
+      <obj_property name="ElementShortName">q3s_ff</obj_property>
+      <obj_property name="ObjectShortName">q3s_ff</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/rising_edge_time_detect_inst/q4s_ff" type="logic">
+      <obj_property name="ElementShortName">q4s_ff</obj_property>
+      <obj_property name="ObjectShortName">q4s_ff</obj_property>
+   </wvobject>
+   <wvobject fp_name="/hi_res_pl_sampler_tb/hi_res_pl_sampler_inst/rising_edge_time_detect_inst/q4s_prev_ff" type="logic">
+      <obj_property name="ElementShortName">q4s_prev_ff</obj_property>
+      <obj_property name="ObjectShortName">q4s_prev_ff</obj_property>
+   </wvobject>
+</wave_config>

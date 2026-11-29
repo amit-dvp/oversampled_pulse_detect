@@ -105,7 +105,7 @@ To verify that shift of 1.25 ns between master and slave data is anough to garan
 
 ![alt text](image-11.png)
 
-### 2.3. The solution microarchitecture.
+### 2.3. Solution microarchitecture.
 
 To register pulse rising edge event time, the design will use 64 bit timer based on 100Mhz clock. This timer allows absolute time measurement actually without overflow, since it counts form 0 to $\frac {2^{64}\cdot10\cdot10^{-9}}{60\cdot60\cdot24\cdot360}=5931$ [years]  
 The design will detect data rising edge either in master or slave channel, between adjucent $90^o$ shifted clock edges in each channel.   
@@ -126,9 +126,11 @@ The latency of 4 (or 5, in case of rise event between $270^o$ and $0^o$ ) will b
 
 Note that the error in this position is about 600ps, because of initial delay of IDELAY block.
 
-The solution's microarchitecture: 
+I will use IBUFDS_DIFF_IN as in **[xapp523](https://docs.amd.com/v/u/en-US/xapp523-lvds-4x-asynchronous-oversampling)**. If I was used IBUFDS in place of IBUFDS_DIFF_IN, din output from IBUFDS could not drive the IDATAIN of both IDELAYs. IDATAIN has a dedicated route from the IOB, and the slave-side IDELAY and ISERDES sit in the adjacent (N-side) tile of the differential pair. Implementation won't be able to route this.
 
-![alt text](image-5.png)
+Solution microarchitecture: 
+
+![alt text](image-1.png)
 
 
 ## 3. Simulation results.
@@ -137,6 +139,12 @@ Simulation of buffers block, that includes includes buffers, PLL and reset synch
 
 ![alt text](image-3.png)
 
+
+Pulse time detection: 
+
+The pulse arrived when time_cnt was 15, and it appeared in 1-st quarter of clock period (sub_period_time = 1) 
+![alt text](image-2.png)
+![alt text](image-4.png)
 
 ## 4. Cable propagation delay and pulse rise time at receiver.
 
