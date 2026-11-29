@@ -105,7 +105,7 @@ To verify that shift of 1.25 ns between master and slave data is anough to garan
 
 ![alt text](image-11.png)
 
-### 2.3. Solution microarchitecture.
+### 2.3. Solution micro architecture.
 
 To register pulse rising edge event time, the design will use 64 bit timer based on 100Mhz clock. This timer allows absolute time measurement actually without overflow, since it counts form 0 to $\frac {2^{64}\cdot10\cdot10^{-9}}{60\cdot60\cdot24\cdot360}=5931$ [years]  
 The design will detect data rising edge either in master or slave channel, between adjucent $90^o$ shifted clock edges in each channel.   
@@ -128,9 +128,33 @@ Note that the error in this position is about 600ps, because of initial delay of
 
 I will use IBUFDS_DIFF_IN as in **[xapp523](https://docs.amd.com/v/u/en-US/xapp523-lvds-4x-asynchronous-oversampling)**. If I was used IBUFDS in place of IBUFDS_DIFF_IN, din output from IBUFDS could not drive the IDATAIN of both IDELAYs. IDATAIN has a dedicated route from the IOB, and the slave-side IDELAY and ISERDES sit in the adjacent (N-side) tile of the differential pair. Implementation won't be able to route this.
 
-Solution microarchitecture: 
+**Solution microarchitecture:**
 
 ![alt text](image-1.png)
+
+**Microarchitecture blocks description:**
+
+BUFFERS block: 
+|Sub block name|Description|
+|:---|:---:|
+|RST_SYNC |reset synchronizer|
+
+
+DATA_OVERSAMPLE block: 
+|Sub block name|Description|
+|:---|:---|
+|IBUFDS_DIFF_OUT |differential input buffer primitive with complementary outputs (O and OB). It must be used to allow rout of the same (inverted) input to slave IDELAY block |
+|TIME_CNT_64bit|64 bit time counter|
+
+RISING_EDGE_TIME_DETECT block
+|Sub block name|Description|
+|:---|:---|
+|SYNCRONIZER|samples each input with 2 FFs stage to prevent metastability|
+|PRIORITY_PULSE_DETECT|        Priority detection of the pulse rising edge, based on the order in which this edge appears: 1st priority:   between CLK270 and CLK0.      2nd priority:   between CLK0 and CLK90. 3rd priority:   between CLK90 and CLK180.  4th priority:   between CLK180 and CLK270|
+|DATA_MASK_GEN|Generate DATA_MASK for first 16 clocks after reset to prevent generation of pseudo rising edge after reset release when IBUFDS_DIFF_OUT input is 0. This pseudo pulse generated because slave ISERDES set its output to 0 at reset.|
+|PULSE_TIME_LOCK|Locks time_cnt value when the pulse occures|
+
+
 
 
 ## 3. Simulation results.

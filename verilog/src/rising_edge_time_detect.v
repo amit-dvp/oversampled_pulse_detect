@@ -138,7 +138,7 @@ module rising_edge_time_detect
 
 
         // Priority detection of the rising edge, based on the order
-        // in which the edges appear:
+        // in which this edge appears:
         //         1st priority:   between CLK270 and CLK0
         //         2nd priority:   between CLK0 and CLK90
         //         3rd priority:   between CLK90 and CLK180
@@ -189,10 +189,12 @@ module rising_edge_time_detect
 
 
 
-        // Mask first 16 clocks after reset    
-        // because slave ISERDES set its output to 0 at reset. 
-        // This cause to generation of pseudo rising edge when 
-        // IBUFDS_DIFF_OUT input is 0.             
+        // Generate DATA_MASK for first 16 clocks after reset  
+        // to prevent generation of pseudo rising edge after reset release when 
+        // IBUFDS_DIFF_OUT input is 0.   
+        // This pseudo pulse generated because slave ISERDES set its 
+        //    output to 0 at reset. 
+            
         // data_mask_generation:
         always @(posedge clk100, posedge clk100_rst)
             begin
